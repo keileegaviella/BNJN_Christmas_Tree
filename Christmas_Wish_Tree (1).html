@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172e26">
+<title>Our Little Christmas Tree</title>
+<style>
+:root{--bg:#172e26;--paper:#fdf5e5;--cream:#fff8e9;--gold:#e6c77d;--deep:#163c2d;--muted:#b8c6b5;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--cream);background:radial-gradient(ellipse at 50% 44%,#3f6147 0%,#243f31 42%,#142c24 84%);font-family:var(--sans);overflow-x:hidden}
+button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #edc86d;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.52}button{touch-action:manipulation}button,[href]{-webkit-tap-highlight-color:transparent} [hidden]{display:none!important}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 14%,#ffde8f14 0,transparent 25%),radial-gradient(circle at 90% 65%,#f5d7860c 0,transparent 28%);overflow:hidden}
+.flake{position:absolute;color:#fcf1d9;opacity:.65;animation:drift var(--d) linear infinite;animation-delay:var(--delay);font-size:var(--fs);left:var(--x);top:-10vh}
+@keyframes drift{to{transform:translate(28px,120vh) rotate(130deg)}}
+header{max-width:1250px;margin:0 auto;padding:22px 34px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #f4e1b126}
+.brand{display:flex;align-items:center;gap:11px;color:var(--cream);text-decoration:none;border:0;background:none;padding:0;text-align:left}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid #dfc57a77;border-radius:50%;font-size:23px;color:var(--gold)}
+.brand-title{font:19px var(--serif);letter-spacing:.01em}.brand-sub{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#c2ccba;margin-top:4px}
+.count-pill{padding:9px 13px;border:1px solid #f6e3b736;border-radius:99px;font-size:12px;color:#e2e8d9;white-space:nowrap;display:flex;gap:8px;align-items:center}.count-pill b{font-size:15px;color:var(--gold)}
+.main-page{width:min(100%,1100px);padding:20px 24px 24px;margin:auto;display:flex;flex-direction:column;align-items:center}
+.hero{text-align:center;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#dbc58a;font-weight:650}.hero h1,.picker-copy h1{font:clamp(35px,5vw,55px)/1.06 var(--serif);font-weight:normal;letter-spacing:-.04em;margin:10px 0}.hero p{font:14px/1.5 var(--sans);margin:7px 0 0;color:#dbe5d5}
+.scene{position:relative;width:min(100%,780px);height:clamp(405px,59vh,670px);display:grid;place-items:center;isolation:isolate}
+.scene::before{content:'';position:absolute;width:99%;height:85%;top:9%;border-radius:50%;z-index:-1;background:radial-gradient(ellipse,#d8d5a016,transparent 70%);filter:blur(12px)}
+.scene::after{content:'';position:absolute;left:8%;right:8%;bottom:16px;height:75px;border-radius:50%;background:radial-gradient(ellipse,#0d231c88,transparent 68%);z-index:-1}
+.tree-wrap{width:min(100%,calc(1.04 * clamp(405px,59vh,670px)));height:100%;position:relative;aspect-ratio:600/600;}
+.tree-svg,.placed-layer{position:absolute;width:100%;height:100%;inset:0}
+.tree-svg{filter:drop-shadow(0 15px 14px #0d231c55)}
+.placed-layer{pointer-events:none}.placed{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:var(--orn-size,10%);aspect-ratio:1;border:0;background:none;padding:0;filter:drop-shadow(0 4px 3px #0c231eaa);transition:filter .2s,scale .2s;z-index:5}
+.placed:hover,.placed:focus-visible{filter:drop-shadow(0 0 8px #ffda8299);scale:1.14;z-index:10}.placed svg{width:100%;height:100%;overflow:visible}
+.placed.arriving{animation:arrive .7s cubic-bezier(.18,.7,.2,1.2)}@keyframes arrive{0%{opacity:0;scale:.3}60%{opacity:1;scale:1.2}100%{scale:1}}
+.tree-tag{position:absolute;bottom:1%;text-align:center;left:50%;transform:translateX(-50%);font:11px/1.2 var(--sans);letter-spacing:.025em;color:#e1e7d4;background:#243e32cc;border:1px solid #e8d9a32c;padding:7px 12px;border-radius:99px;white-space:nowrap;z-index:11}
+.basket{margin-top:8px;position:relative;width:min(100%,650px);min-height:100px;display:flex;align-items:center;gap:19px;padding:14px 18px;background:linear-gradient(125deg,#fff7e6,#f1e6ce);color:#254638;border:1px solid #fff9df;border-radius:22px;box-shadow:0 13px 43px #081b164d;text-align:left}
+.basket:hover{background:#fff9ed;transform:translateY(-2px)}.basket:active{transform:none}.basket-figure{width:112px;height:86px;flex:none;position:relative;display:grid;place-items:center}.basket-figure .bauble{position:absolute;width:39px;height:39px;top:12px;z-index:2}.basket-figure .bauble:nth-child(1){left:9px;transform:rotate(-18deg)}.basket-figure .bauble:nth-child(2){left:38px;top:3px;transform:rotate(-6deg)}.basket-figure .bauble:nth-child(3){right:6px;transform:rotate(17deg)}.basket-figure .bauble svg{width:100%;height:100%}
+.basket-wicker{width:100%;height:100%;position:absolute;inset:0;overflow:visible}.basket-copy{flex:1}.basket-copy strong{display:block;font:clamp(20px,3vw,25px)/1.12 var(--serif);letter-spacing:-.025em}.basket-copy span{display:block;font:12px/1.4 var(--sans);color:#6f7762;margin-top:5px}.basket-action{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:99px;background:#234c38;color:#fff9eb;font-size:12px;font-weight:650;white-space:nowrap}.basket-action svg{width:17px;height:17px}
+footer{color:#adbea9;font-size:11px;text-align:center;padding:10px 20px 16px}
+.picker-page{width:min(100%,960px);margin:0 auto;padding:30px 24px 40px;animation:page-in .35s ease}
+@keyframes page-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.back{background:transparent;border:1px solid #f4e2b84b;color:var(--cream);border-radius:99px;padding:10px 15px;font-size:12px;display:inline-flex;align-items:center;gap:8px}
+.picker-copy{text-align:center;margin:18px 0 26px}.picker-copy p{font:14px/1.5 var(--sans);color:#d7e3d4;margin:5px 0}.ornament-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ornament-choice{position:relative;background:linear-gradient(150deg,#fff9ed,#f2e7cf);border:1px solid #fff4d7;border-radius:20px;padding:20px 10px 17px;display:flex;flex-direction:column;align-items:center;color:#244a37;gap:9px;box-shadow:0 5px 16px #10251d38;transition:transform .2s,box-shadow .2s}
+.ornament-choice:hover{transform:translateY(-4px);box-shadow:0 12px 30px #10251d66}.ornament-choice svg{width:clamp(75px,13vw,117px);height:clamp(75px,13vw,117px);filter:drop-shadow(0 7px 5px #573d2630)}.ornament-choice .choice-name{font:17px var(--serif)}.ornament-choice .choice-action{font:11px var(--sans);color:#667765}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#0e241b8c;backdrop-filter:blur(6px);padding:22px;overflow:auto}
+.modal-shell{width:min(100%,480px);position:relative}
+.flip-stage{perspective:1400px;position:relative;width:100%;height:440px}
+.flip-inner{position:relative;transform-style:preserve-3d;height:100%;width:100%;transition:transform .68s cubic-bezier(.25,.75,.22,1)}
+.flip-stage.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff9e9,#efdfb9);color:#243e30;border:1px solid #fdf1d4;border-radius:28px;box-shadow:0 28px 70px #06140fb0;padding:24px}
+.front{gap:12px;text-align:center}
+.front-ornament{width:min(76%,250px);aspect-ratio:1;filter:drop-shadow(0 18px 13px #754f3435);display:flex;align-items:center;justify-content:center}.front-ornament svg{width:100%;height:100%;overflow:visible}
+.front h2,.back-face h2,.read-sheet h2{font:31px/1.1 var(--serif);letter-spacing:-.035em;font-weight:normal;margin:0;color:#264735}
+.front p{margin:0;font-size:13px;color:#66725b}
+.back-face{transform:rotateY(180deg);align-items:stretch;justify-content:flex-start;padding:24px;gap:12px}
+.editor-top{display:flex;align-items:center;gap:10px}.editor-icon{width:55px;height:55px;flex:none}.editor-icon svg{width:100%;height:100%}.editor-top p{font-size:12px;color:#6b765f;margin:4px 0 0}
+.message-label{font-size:12px;font-weight:650;color:#445846}.message-box{width:100%;flex:1;min-height:130px;background:#fffaf1;border:1px solid #cdbb95;color:#233b2e;border-radius:14px;resize:none;padding:13px;font:15px/1.55 var(--sans);outline:none}
+.message-box::placeholder{color:#89907e}.counter{text-align:right;font-size:11px;color:#64735f;margin-top:-6px}
+.action{border:0;background:#254c38;color:#fff8e6;padding:13px 17px;font-weight:650;border-radius:99px;font-size:13px;box-shadow:0 4px 12px #254b3526}.action:hover{background:#33654b}
+.secondary{border:1px solid #cbbd9e;border-radius:99px;background:#fffcf2;color:#365543;padding:12px 16px;font-size:13px}.editor-actions{display:flex;gap:9px}.editor-actions .action{flex:1}
+.close{position:absolute;right:12px;top:12px;z-index:2;border:1px solid #b4ac8e;border-radius:50%;background:#fff9e9;color:#254c38;width:35px;height:35px;font-size:22px;line-height:1;display:grid;place-items:center}
+.read-sheet{background:linear-gradient(145deg,#fff9eb,#f4e6ca);color:#264735;border:1px solid #fdf1d4;border-radius:28px;box-shadow:0 28px 70px #06140fb0;position:relative;width:min(100%,490px);padding:26px;max-height:90dvh;overflow:auto;text-align:center;animation:page-in .3s}
+.reader-ornament{width:100px;height:100px;margin:0 auto 8px}.reader-ornament svg{width:100%;height:100%}.read-sheet .eyebrow{color:#8a7649}.read-sheet h2{margin:8px 0 15px}
+.read-note{margin:0 0 19px;text-align:left;padding:18px;border:1px solid #d9caa9;border-radius:14px;background:#fffaf1;color:#344e3e;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--sans);min-height:85px;max-height:43dvh;overflow:auto}
+.read-sheet .action{width:100%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,12px);color:#204631;background:#fff4d7;border:1px solid #f8df9d;box-shadow:0 6px 30px #142c24aa;border-radius:99px;padding:12px 18px;font-size:13px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 28px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.flying{position:fixed;z-index:45;pointer-events:none;filter:drop-shadow(0 6px 8px #10241c55);transform-origin:center;transition-property:left,top,width,height,opacity;transition-duration:.85s;transition-timing-function:cubic-bezier(.35,.1,.2,1)}
+.flying svg{width:100%;height:100%;overflow:visible}
+@media(max-height:780px) and (min-width:701px){header{padding:15px 34px}.main-page{padding:14px 20px 10px}.hero h1{font-size:42px}.scene{height:clamp(350px,53vh,540px)}.tree-wrap{width:min(100%,calc(1.04 * clamp(350px,53vh,540px)))}.basket{min-height:88px;padding:10px 16px;margin-top:1px}.basket-figure{height:70px;width:100px}.basket-figure .bauble{width:32px;height:32px}.basket-figure .bauble:nth-child(2){left:34px}.basket-figure .bauble:nth-child(3){right:6px}footer{padding:8px}}
+@media(max-width:700px){header{padding:15px 17px}.brand-title{font-size:16px}.brand-mark{width:31px;height:31px;font-size:18px}.brand-sub{font-size:9px}.count-pill{font-size:11px;padding:7px 10px}.main-page{padding:19px 12px 12px}.hero h1{font-size:clamp(32px,9vw,46px);margin:8px 0}.hero p{font-size:12px;max-width:320px;margin:auto}.scene{height:clamp(325px,53vh,520px);width:100%}.tree-wrap{width:min(100%,calc(1.04 * clamp(325px,53vh,520px)));height:auto;max-height:100%;aspect-ratio:1/1}.basket{padding:10px 12px;gap:8px;border-radius:18px;min-height:83px}.basket-figure{height:67px;width:78px}.basket-figure .bauble{width:28px;height:28px;top:10px}.basket-figure .bauble:nth-child(1){left:5px}.basket-figure .bauble:nth-child(2){left:25px;top:3px}.basket-figure .bauble:nth-child(3){right:3px}.basket-copy strong{font-size:20px}.basket-copy span{font-size:11px}.basket-action{padding:10px 11px;font-size:11px}.basket-action svg{width:14px}.picker-page{padding:22px 12px 30px}.picker-copy{margin:20px 0}.ornament-grid{gap:9px}.ornament-choice{border-radius:15px;padding:13px 5px 11px}.ornament-choice .choice-name{font-size:13px}.ornament-choice .choice-action{font-size:10px}.ornament-choice svg{width:clamp(59px,21vw,90px);height:clamp(59px,21vw,90px)}}
+@media(max-width:365px){.brand-sub{display:none}.count-pill{font-size:10px}.basket-action{font-size:0;padding:12px}.basket-action svg{width:18px;height:18px}.basket-copy strong{font-size:18px}.scene{height:330px}}
+@media(max-height:520px){.flip-stage{height:370px}.modal{padding:9px}.back-face{padding:19px;gap:7px}.editor-top h2{font-size:25px}.message-box{min-height:90px}.front-ornament{width:175px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}.flake{display:none}}
+</style>
+</head>
+<body>
+<div class="noise" id="snow" aria-hidden="true"></div>
+<header>
+<button class="brand" id="homeButton" aria-label="Return to Christmas tree"><span class="brand-mark">✧</span><span><span class="brand-title">Our Little Christmas Tree</span><span class="brand-sub" style="display:block">A little Christmas magic</span></span></button>
+<div class="count-pill" aria-live="polite"><b id="ornamentCount">0</b> <span id="countLabel">wishes on the tree</span></div>
+</header>
+<main id="treePage" class="main-page">
+<div class="hero"><div class="eyebrow">Warm hearts · Christmas wishes</div><h1>A tree full of love.</h1><p>Pick an ornament, leave a little wish, and make Christmas sparkle.</p></div>
+<section class="scene" aria-label="Christmas wish tree">
+<div class="tree-wrap" id="treeWrap">
+<svg class="tree-svg" viewBox="0 0 600 600" preserveAspectRatio="none" role="img" aria-label="A deep green Christmas tree with glowing golden lights and a star">
+<defs>
+<linearGradient id="pine" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#52794f"/><stop offset=".38" stop-color="#316245"/><stop offset=".7" stop-color="#174a35"/><stop offset="1" stop-color="#143c2b"/></linearGradient>
+<linearGradient id="pineLight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6f9864"/><stop offset=".46" stop-color="#396d4a"/><stop offset="1" stop-color="#214d36"/></linearGradient>
+<radialGradient id="starGlow"><stop stop-color="#ffe395" stop-opacity=".55"/><stop offset="1" stop-color="#f8cf77" stop-opacity="0"/></radialGradient>
+<linearGradient id="starGold" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fff4bb"/><stop offset=".35" stop-color="#f4d27d"/><stop offset="1" stop-color="#bd8c36"/></linearGradient>
+<linearGradient id="trunk" x1="0" x2="1"><stop stop-color="#8b5e35"/><stop offset=".6" stop-color="#5d4329"/><stop offset="1" stop-color="#432e22"/></linearGradient>
+<filter id="lightglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<ellipse cx="300" cy="563" rx="237" ry="25" fill="#0a211c" opacity=".32"/>
+<path d="M280 487h40l8 73q-28 8-56 0z" fill="url(#trunk)"/>
+<g id="branches"></g>
+<g id="needles"></g>
+<g fill="none" stroke="#d9ba73" stroke-width="2.4" stroke-linecap="round" opacity=".82">
+<path d="M240 182q65 57 116 16"/><path d="M188 275q100 78 217 13"/><path d="M142 369q148 104 316 9"/><path d="M96 462q207 115 408-4"/>
+</g>
+<g id="lights"></g>
+<circle cx="300" cy="46" r="58" fill="url(#starGlow)"/>
+<path d="M300 7l12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="url(#starGold)" stroke="#f9e2a0" stroke-width="1.6"/>
+<path d="M300 7v39l39-11-20 19 5 27-24-35-24 35 5-27-20-19 39 11z" fill="#fff7cf" opacity=".16"/>
+</svg>
+<div id="placedLayer" class="placed-layer" aria-label="Your ornaments"></div>
+</div>
+<div class="tree-tag" id="treeTag">Your first wish starts here ✧</div>
+</section>
+<button class="basket" id="openPicker" aria-label="Open the ornament basket">
+<div class="basket-figure" aria-hidden="true"><span class="bauble" id="basketOne"></span><span class="bauble" id="basketTwo"></span><span class="bauble" id="basketThree"></span>
+<svg class="basket-wicker" viewBox="0 0 120 90" style="z-index:3"><defs><pattern id="weave" width="13" height="9" patternUnits="userSpaceOnUse"><rect width="13" height="9" fill="#b78149"/><path d="M0 2h13M0 7h13" stroke="#e4b879" stroke-width="2"/><path d="M3 0q4 4 0 9m7-9q-4 4 0 9" fill="none" stroke="#805b36" stroke-width="1.5"/></pattern></defs><path d="M8 42Q8 6 60 5q52 1 52 37" stroke="#81552e" stroke-width="7" fill="none"/><path d="M7 46h106l-9 31Q60 89 16 77z" fill="url(#weave)" stroke="#7f552d" stroke-width="2"/><rect x="3" y="40" width="114" height="11" rx="5.5" fill="#b9884f" stroke="#835b34" stroke-width="2"/><path d="M11 45h98" stroke="#e2ba7e" stroke-width="2.5" stroke-dasharray="5 3"/></svg>
+</div>
+<span class="basket-copy"><strong>Ornament basket</strong><span>Choose your decoration and leave a wish.</span></span>
+<span class="basket-action">Choose an ornament <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</button>
+</main>
+<main id="pickerPage" class="picker-page" hidden>
+<button class="back" id="backHome">← Back to the tree</button>
+<div class="picker-copy"><div class="eyebrow">The ornament basket</div><h1>Pick your favorite.</h1><p>Every decoration holds a little piece of your heart.</p></div>
+<div id="ornamentGrid" class="ornament-grid"></div>
+</main>
+<footer>Made for little moments and big Christmas wishes.</footer>
+<div class="modal" id="editor" role="dialog" aria-modal="true" aria-label="Write your ornament message" hidden>
+<div class="modal-shell">
+<div class="flip-stage" id="flipStage"><div class="flip-inner">
+<section class="face front" id="ornamentFront"><div class="front-ornament" id="chosenArt"></div><h2 id="chosenName">Your ornament</h2><p id="frontHint">Turning over for your message...</p></section>
+<section class="face back-face" id="ornamentBack"><div class="editor-top"><div class="editor-icon" id="editorArt"></div><div><h2>Leave a little wish</h2><p>Write on the back of your ornament.</p></div></div>
+<label for="message" class="message-label">Your Christmas message</label>
+<textarea class="message-box" id="message" maxlength="400" placeholder="A wish, a memory, a thank you, or a little note..."></textarea>
+<div class="counter"><span id="count">0</span> / 400 characters</div>
+<div class="editor-actions"><button class="secondary" id="chooseAgain">← Choose another</button><button class="action" id="hangIt" disabled>Hang my ornament ✧</button></div>
+</section>
+</div></div>
+<button class="close" id="closeEditor" aria-label="Cancel ornament">×</button>
+</div>
+</div>
+<div class="modal" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+<section class="read-sheet"><button class="close" id="closeReader" aria-label="Close message">×</button><div class="reader-ornament" id="readerArt"></div><div class="eyebrow">A little Christmas wish</div><h2 id="readerTitle">A message from the tree</h2><p id="readerText" class="read-note"></p><button class="action" id="readerDone">Back to the tree</button></section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const designs=[
+{name:'Ruby bauble',kind:'ball',color:'#c94d55',light:'#f3a4a0'},
+{name:'Golden bauble',kind:'ball',color:'#d9a943',light:'#f9df91'},
+{name:'Evergreen bauble',kind:'ball',color:'#43856a',light:'#a9d1a9'},
+{name:'Pink bauble',kind:'ball',color:'#d982a0',light:'#f7c4d2'},
+{name:'Snowflake',kind:'snow',color:'#8cb7d2',light:'#e8f6ff'},
+{name:'Little star',kind:'star',color:'#e6b94f',light:'#fff0a6'},
+{name:'Candy cane',kind:'candy',color:'#d85c60',light:'#fff8ee'},
+{name:'Gift box',kind:'gift',color:'#8b6db0',light:'#d9c7ef'},
+{name:'Bell',kind:'bell',color:'#d8ae51',light:'#ffedaa'}];
+function svg(d){let body='';if(d.kind==='ball')body=`<circle cx="50" cy="57" r="31" fill="${d.color}" stroke="#805d3c" stroke-width="3"/><path d="M39 23h22v9H39z" fill="#d6b66a" stroke="#805d3c" stroke-width="2"/><path d="M50 23v-9" stroke="#805d3c" stroke-width="3"/><ellipse cx="39" cy="44" rx="7" ry="12" fill="${d.light}" opacity=".65"/>`;
+if(d.kind==='snow')body=`<path d="M50 17v68M21 34l58 34M21 68l58-34M50 17l-8 9m8-9 8 9M50 85l-8-9m8 9 8-9M21 34l12 1m-12-1 4 11M79 68l-12-1m12 1-4-11M21 68l12-1m-12 1 4-11M79 34l-12 1m12-1-4 11" stroke="${d.color}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+if(d.kind==='star')body=`<path d="m50 9 12 26 29 4-21 20 5 29-25-14-25 14 5-29L9 39l29-4z" fill="${d.color}" stroke="#946d34" stroke-width="3"/><path d="m50 22 7 17 18 3-13 12 3 18-15-9-15 9 3-18-13-12 18-3z" fill="${d.light}" opacity=".45"/>`;
+if(d.kind==='candy')body=`<path d="M37 84V39a18 18 0 0 1 36 0v9" fill="none" stroke="${d.color}" stroke-width="19" stroke-linecap="round"/><path d="M37 84V39a18 18 0 0 1 36 0v9" fill="none" stroke="${d.light}" stroke-width="8" stroke-dasharray="12 13"/>`;
+if(d.kind==='gift')body=`<rect x="18" y="38" width="64" height="49" rx="6" fill="${d.color}" stroke="#654d70" stroke-width="3"/><path d="M50 38v49M18 53h64" stroke="${d.light}" stroke-width="8"/><path d="M50 38C20 36 23 10 40 18c8 4 10 20 10 20Zm0 0c30-2 27-28 10-20-8 4-10 20-10 20Z" fill="${d.light}" stroke="#805d3c" stroke-width="2"/>`;
+if(d.kind==='bell')body=`<path d="M50 19c-19 0-27 14-27 33v19l-8 9h70l-8-9V52c0-19-8-33-27-33Z" fill="${d.color}" stroke="#805d3c" stroke-width="3"/><path d="M23 62h54M40 19q10-15 20 0" fill="none" stroke="${d.light}" stroke-width="5"/><circle cx="50" cy="86" r="6" fill="#805d3c"/>`;
+return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 20v-8q7-8 14 0v8" stroke="#987747" stroke-width="4" fill="none"/>${body}</svg>`}
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='christmas-wish-tree-v2';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
+let items=[],chosen=null,editing=false,editorToken=0,toastTimer,returnFocus;
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(saved))items=saved.filter(x=>x&&Number.isInteger(x.design)&&designs[x.design]&&typeof x.message==='string'&&Number.isFinite(x.x)&&Number.isFinite(x.y)).map(x=>({...x,message:x.message.slice(0,400)}))}catch{}
+function store(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(items));return true}catch{return false}}
+function showToast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3300)}
+function seededRandom(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+const rand=seededRandom(327);
+for(let i=0;i<42;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%6===0?'✧':'·';f.style.setProperty('--x',(rand()*100)+'%');f.style.setProperty('--d',(12+rand()*24)+'s');f.style.setProperty('--delay',(-rand()*33)+'s');f.style.setProperty('--fs',(8+rand()*10)+'px');$('snow').append(f)}
+// Layered pine boughs and subtle needle texture.
+const NS='http://www.w3.org/2000/svg';
+function node(tag,attrs,parent){const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el}
+const branchGroup=$('branches'),needleGroup=$('needles');
+const tiers=[[63,224,94],[108,308,142],[179,389,188],[254,474,231],[329,533,260]];
+for(let j=tiers.length-1;j>=0;j--){const [top,bottom,half]=tiers[j];let path='M300 '+top;const steps=13;
+for(let k=1;k<=steps;k++){const t=k/steps;const x=300+half*t+(k%2?10:-9);const y=top+(bottom-top)*t+(k%2?8:-7);path+=' L'+x.toFixed(1)+' '+y.toFixed(1)}
+path+=' Q'+(300+half*.46)+' '+(bottom+15)+' 300 '+(bottom-5)+' Q'+(300-half*.46)+' '+(bottom+15)+' '+(300-half-4)+' '+bottom;
+for(let k=steps-1;k>=0;k--){const t=k/steps;const x=300-half*t-(k%2?10:-9);const y=top+(bottom-top)*t+(k%2?8:-7);path+=' L'+x.toFixed(1)+' '+y.toFixed(1)}path+=' Z';node('path',{d:path,fill:j%2?'url(#pineLight)':'url(#pine)',stroke:'#1b4531','stroke-width':2,'stroke-linejoin':'round'},branchGroup);
+}
+for(let i=0;i<1050;i++){let y=83+rand()*425;let half= Math.min(243,(y-58)*.52);let x=300+(rand()*2-1)*half;let len=5+rand()*13;let direction=x<300?-1:1;node('path',{d:'M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(direction*len).toFixed(1)+' '+(len*.36+rand()*2).toFixed(1),stroke:i%3===0?'#cad698':'#102f25','stroke-width':(.5+rand()*.7).toFixed(1),opacity:i%3===0?.16:.20,'stroke-linecap':'round'},needleGroup)}
+const lights=$('lights');const lightR=seededRandom(19);
+const lightRows=[[137,25],[205,73],[291,116],[371,157],[447,195],[505,205]];
+lightRows.forEach(([y,half],r)=>{const n=r+3;for(let i=0;i<n;i++){const t=n===1?0:(i/(n-1))*2-1;const x=300+t*half+(lightR()-.5)*13,yy=y+Math.sin((t+1)*Math.PI/2)*15+(lightR()-.5)*15;node('circle',{cx:x,cy:yy,r:5,fill:'#ffdd7f',opacity:.65,filter:'url(#lightglow)'},lights);const dot=node('circle',{cx:x,cy:yy,r:2.5,fill:i%3?'#ffe9a3':'#ffeebc'},lights);if(!reduced&&i%3===0)dot.animate([{opacity:1},{opacity:.45},{opacity:1}],{duration:3000+lightR()*2000,iterations:Infinity,delay:lightR()*2500})}});
+$('basketOne').innerHTML=svg(designs[0]);$('basketTwo').innerHTML=svg(designs[1]);$('basketThree').innerHTML=svg(designs[4]);
+function page(p,{push=true}={}){const pick=p==='ornaments';$('treePage').hidden=pick;$('pickerPage').hidden=!pick;if(push){const target=pick?'#ornaments':'#tree';if(location.hash!==target)history.pushState(null,'',target)}window.scrollTo({top:0,behavior:'instant'});if(pick)$('backHome').focus({preventScroll:true})}
+function route(){closeEditor(false);closeReader(false);page(location.hash==='#ornaments'?'ornaments':'tree',{push:false})}
+window.addEventListener('popstate',route);
+$('openPicker').addEventListener('click',()=>page('ornaments'));$('backHome').addEventListener('click',()=>{page('tree');$('openPicker').focus({preventScroll:true})});$('homeButton').addEventListener('click',()=>{if(editing)closeEditor(false);closeReader(false);page('tree')});
+designs.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='ornament-choice';b.innerHTML=svg(d)+'<span class="choice-name">'+d.name+'</span><span class="choice-action">Choose this ornament</span>';b.setAttribute('aria-label','Choose '+d.name);b.onclick=()=>selectOrnament(i);$('ornamentGrid').append(b)});
+function openModal(el){el.hidden=false;document.body.style.overflow='hidden';$('treePage').inert=true;$('pickerPage').inert=true;document.querySelector('header').inert=true}
+function hideModal(el){el.hidden=true;document.body.style.overflow='';$('treePage').inert=false;$('pickerPage').inert=false;document.querySelector('header').inert=false}
+function syncCounter(){let v=$('message').value;$('count').textContent=v.length;$('hangIt').disabled=!v.trim()||!editing}
+$('message').addEventListener('input',syncCounter);
+function face(back){$('flipStage').classList.toggle('flipped',back);$('ornamentFront').inert=back;$('ornamentBack').inert=!back}
+async function selectOrnament(i){
+ if(items.length>=slotCandidates.length){showToast('The tree is full of Christmas wishes!');return}
+ chosen=i;editing=true;const token=++editorToken;
+ page('tree');$('chosenArt').innerHTML=svg(designs[i]);$('editorArt').innerHTML=svg(designs[i]);$('chosenName').textContent=designs[i].name;$('frontHint').textContent='Turning over for your message...';$('message').value='';syncCounter();face(false);openModal($('editor'));$('closeEditor').focus();
+ await wait(550);if(token!==editorToken)return;face(true);await wait(700);if(token===editorToken)$('message').focus({preventScroll:true});
+}
+function closeEditor(focus=true){if($('editor').hidden)return;editorToken++;editing=false;hideModal($('editor'));face(false);if(focus)$('openPicker').focus({preventScroll:true})}
+$('closeEditor').onclick=()=>closeEditor();$('chooseAgain').onclick=()=>{closeEditor(false);page('ornaments')};
+// Positions are in the same normalized coordinate space as the tree artwork.
+const slotCandidates=[];
+for(const [y,half,step] of [[19,4,7],[27,9,7],[35,16,7],[43,21,7],[51,25,7],[59,31,7],[67,35,7],[75,39,7],[83,40,7]]){const n=Math.floor(half/step);for(let i=-n;i<=n;i++)slotCandidates.push({x:50+i*step+(y%3===0?1:0),y})}
+function nextSpot(){const free=slotCandidates.filter(s=>!items.some(it=>Math.hypot(s.x-it.x,s.y-it.y)<3));if(!free.length)return null; // Spread early wishes evenly before filling gaps.
+ if(items.length===0)return free.reduce((a,b)=>Math.hypot(a.x-50,a.y-45)<Math.hypot(b.x-50,b.y-45)?a:b);
+ return free.reduce((best,s)=>{const score=p=>Math.min(...items.map(it=>Math.hypot(p.x-it.x,p.y-it.y)))+.03*(100-Math.abs(p.x-50));return score(s)>score(best)?s:best});
+}
+function renderItems(newId){$('placedLayer').replaceChildren();$('ornamentCount').textContent=items.length;$('countLabel').textContent=items.length===1?'wish on the tree':'wishes on the tree';$('treeTag').textContent=items.length?'Tap any ornament to read its wish ✧':'Your first wish starts here ✧';$('placedLayer').style.setProperty('--orn-size',items.length>36?'6.5%':items.length>17?'8%':'9.7%');for(const it of items){const b=document.createElement('button');b.type='button';b.className='placed'+(it.id===newId?' arriving':'');b.style.left=it.x+'%';b.style.top=it.y+'%';b.dataset.id=it.id;b.innerHTML=svg(designs[it.design]);b.setAttribute('aria-label','Read '+designs[it.design].name+' message');b.onclick=()=>readOrnament(it,b);$('placedLayer').append(b)}}
+$('hangIt').addEventListener('click',async()=>{
+ if(!editing||!$('message').value.trim())return;
+ const coord=nextSpot();if(!coord){showToast('The tree is full of Christmas wishes!');return}
+ editing=false;syncCounter();const token=++editorToken;const item={id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),design:chosen,message:$('message').value.trim().slice(0,400),...coord};
+ $('frontHint').textContent='Ready to hang on the tree!';face(false);await wait(780);if(token!==editorToken)return;
+ const rect=$('chosenArt').getBoundingClientRect();closeEditor(false);
+ const treeRect=$('treeWrap').getBoundingClientRect();const size=treeRect.width*(items.length>=36?.065:items.length>=17?.08:.097);
+ const flying=document.createElement('div');flying.className='flying';flying.innerHTML=svg(designs[item.design]);Object.assign(flying.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});document.body.append(flying);flying.getBoundingClientRect();
+ Object.assign(flying.style,{left:(treeRect.left+coord.x/100*treeRect.width-size/2)+'px',top:(treeRect.top+coord.y/100*treeRect.height-size/2)+'px',width:size+'px',height:size+'px'});items.push(item);const saved=store();await wait(860);flying.remove();renderItems(item.id);showToast(saved?'Your wish is on the tree! ✧':'Your wish is on the tree, but this browser could not save it.');const added=[...$('placedLayer').children].find(b=>b.dataset.id===item.id);added?.focus({preventScroll:true});
+});
+function readOrnament(it,button){returnFocus=button;$('readerArt').innerHTML=svg(designs[it.design]);$('readerTitle').textContent=designs[it.design].name;$('readerText').textContent=it.message;openModal($('reader'));$('readerDone').focus()}
+function closeReader(focus=true){if($('reader').hidden)return;hideModal($('reader'));if(focus&&returnFocus?.isConnected)returnFocus.focus({preventScroll:true})}
+$('closeReader').onclick=()=>closeReader();$('readerDone').onclick=()=>closeReader();
+$('reader').addEventListener('click',e=>{if(e.target===$('reader'))closeReader()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('reader').hidden)closeReader();else if(!$('editor').hidden)closeEditor();else if(!$('pickerPage').hidden)page('tree')}if(e.key==='Tab'){const modal=!$('reader').hidden?$('reader'):!$('editor').hidden?$('editor'):null;if(!modal)return;const f=[...modal.querySelectorAll('button:not(:disabled),textarea')].filter(el=>!el.closest('[inert]'));const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY){try{const updated=JSON.parse(e.newValue||'[]');if(Array.isArray(updated)){items=updated.filter(x=>x&&designs[x.design]&&typeof x.message==='string'&&Number.isFinite(x.x)&&Number.isFinite(x.y));renderItems()}}catch{}}});
+renderItems();route();
+</script>
+</body>
+</html>
